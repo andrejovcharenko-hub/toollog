@@ -132,7 +132,6 @@ h1 { font-size: 38px; line-height: 1.1; font-weight: 800; letter-spacing: -0.6px
   font-size: 14px; background: var(--bg); color: var(--text);
 }
 .sync-form input:focus { outline: none; border-color: var(--accent); }
-.sync-msg { font-size: 12px; color: var(--ok); font-weight: 600; margin-top: 8px; display: none; }
 
 footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
@@ -165,11 +164,11 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="kicker">100% Offline PWA &middot; Local Storage</span>
+        <span class="kicker">100% Offline PWA · Local Storage</span>
         <h1>Know who has your tools. Works offline.</h1>
         <p class="lead">Fast QR equipment checkout for contractors, electricians, HVAC, and field crews. Runs straight in your phone browser—no account, no cloud, no monthly fee for solo use.</p>
         <div class="hero-cta">
-          <a href="./app/" class="btn btn-primary">Open App &mdash; No Signup</a>
+          <a href="./app/" class="btn btn-primary">Open App — No Signup</a>
           <a href="#features" class="btn btn-secondary">How it works</a>
         </div>
         <div class="hero-note">Works on iPhone, Android, and desktop. Data stays on your device.</div>
@@ -196,17 +195,17 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
       <div class="feat-grid">
         <div class="feat-card">
           <div class="feat-num">01 / QR LABELS</div>
-          <h3>Print tags &amp; scan in seconds</h3>
+          <h3>Print tags & scan in seconds</h3>
           <p>Generate and print A4/Letter QR labels right from the app. Scan any drill, meter, or case with your phone camera to check it out or run a quick shop audit.</p>
         </div>
         <div class="feat-card">
           <div class="feat-num">02 / OFFLINE-FIRST</div>
-          <h3>Works in basements &amp; vans</h3>
+          <h3>Works in basements & vans</h3>
           <p>Zero signal required. Your inventory, crew list, and checkout log live in your phone's local database. Export JSON backups or CSV spreadsheets anytime.</p>
         </div>
         <div class="feat-card">
           <div class="feat-num">03 / ACCOUNTABILITY</div>
-          <h3>Handover sheets &amp; kit checks</h3>
+          <h3>Handover sheets & kit checks</h3>
           <p>Check off batteries and chargers on checkout, track overdue tools, flag upcoming calibration dates, and print a clean handover sheet for signatures.</p>
         </div>
       </div>
@@ -218,10 +217,10 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
       <div class="sec-head">Who uses ToolLog</div>
       <div class="trades">
         <span class="trade-pill">Electrical Contractors</span>
-        <span class="trade-pill">HVAC &amp; Plumbing Crews</span>
+        <span class="trade-pill">HVAC & Plumbing Crews</span>
         <span class="trade-pill">General Construction</span>
-        <span class="trade-pill">Auto Repair &amp; Mechanics</span>
-        <span class="trade-pill">AV, Sound &amp; Film Gear</span>
+        <span class="trade-pill">Auto Repair & Mechanics</span>
+        <span class="trade-pill">AV, Sound & Film Gear</span>
         <span class="trade-pill">Small Equipment Rentals</span>
       </div>
     </div>
@@ -235,11 +234,10 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
           <p>The solo offline app is free to use right now. We're building optional cloud sync so your whole crew can scan tools on their own phones while you see live status from the office.</p>
         </div>
         <div>
-          <form class="sync-form" onsubmit="handleWaitlist(event)">
-            <input type="email" id="wlEmail" required placeholder="you@company.com">
+          <form class="sync-form" action="https://formspree.io/f/mqpbwjde" method="POST">
+            <input type="email" name="email" required placeholder="you@company.com">
             <button type="submit" class="btn btn-primary">Notify me</button>
           </form>
-          <div class="sync-msg" id="wlMsg">Saved locally. We'll reach out when Team Sync opens for testing.</div>
         </div>
       </div>
     </div>
@@ -248,7 +246,7 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
 
 <footer>
   <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-    <span>ToolLog &mdash; Offline Equipment Tracker</span>
+    <span>ToolLog — Offline Equipment Tracker</span>
     <span><a href="./app/" style="text-decoration:underline;">Launch App</a></span>
   </div>
 </footer>
@@ -268,19 +266,6 @@ function showShot(key, btn) {
   document.getElementById('shotCaption').textContent = s.cap;
   document.querySelectorAll('.shot-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-}
-
-function handleWaitlist(e) {
-  e.preventDefault();
-  const email = document.getElementById('wlEmail').value.trim();
-  if (!email) return;
-  try {
-    const list = JSON.parse(localStorage.getItem('toollog_waitlist') || '[]');
-    if (!list.includes(email)) list.push(email);
-    localStorage.setItem('toollog_waitlist', JSON.stringify(list));
-  } catch (_) {}
-  document.getElementById('wlEmail').value = '';
-  document.getElementById('wlMsg').style.display = 'block';
 }
 </script>
 </body>
