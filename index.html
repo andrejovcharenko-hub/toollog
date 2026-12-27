@@ -2,442 +2,303 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ToolLog — Offline Equipment Tracker</title>
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="theme-color" content="#18181B" id="metaThemeColor">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="./styles.css">
-<script src="./html5-qrcode.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolLog — Offline Tool & Equipment Tracker</title>
+<meta name="description" content="Know who has your tools. Fast offline QR checkout, printable labels, and handover sheets for contractors and field crews. No signup required.">
+<link rel="icon" href="./app/icon-192.png" type="image/png">
+<style>
+:root {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --surface-2: #ecece8;
+  --border: #d4d4d0;
+  --text: #111111;
+  --muted: #525252;
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --ok: #15803d;
+  --ok-soft: #dcfce7;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+a { color: inherit; text-decoration: none; }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+/* HEADER */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.nav {
+  height: 58px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 16px; letter-spacing: 0.2px; }
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 5px;
+  background: #18181b; color: #ea580c;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-weight: 800; font-size: 13px;
+}
+.nav-links { display: flex; align-items: center; gap: 16px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 6px; font-size: 14px; font-weight: 700;
+  border: 1px solid transparent; cursor: pointer; transition: background 0.15s;
+}
+.btn-sm { padding: 7px 13px; font-size: 13px; }
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn-secondary:hover { background: var(--surface-2); }
+
+/* HERO */
+.hero { padding: 48px 0 40px; border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+.kicker {
+  display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  padding: 3px 8px; border-radius: 4px; margin-bottom: 14px;
+}
+h1 { font-size: 38px; line-height: 1.1; font-weight: 800; letter-spacing: -0.6px; margin-bottom: 14px; }
+.lead { font-size: 16px; color: var(--muted); margin-bottom: 22px; max-width: 480px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hero-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
+
+/* STATIC UI PREVIEW */
+.phone-mock {
+  background: var(--bg);
+  border: 2px solid #18181b;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mock-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; font-weight: 800;
+}
+.mock-body { padding: 10px; }
+.mock-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+.mock-stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+  padding: 6px 4px; text-align: center;
+}
+.mock-stat b { display: block; font-family: var(--mono); font-size: 14px; }
+.mock-stat span { font-size: 9px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.mock-card {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 9px 10px 9px 13px; margin-bottom: 7px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.mock-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
+.mock-card.ok::before { background: var(--ok); }
+.mock-card.out::before { background: var(--warn); }
+.mock-title { font-size: 13px; font-weight: 700; }
+.mock-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+.badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+.badge-ok { background: var(--ok-soft); color: var(--ok); }
+.badge-out { background: var(--warn-soft); color: var(--warn); }
+
+/* FEATURES */
+.section { padding: 40px 0; border-bottom: 1px solid var(--border); }
+.sec-head { font-size: 12px; font-family: var(--mono); font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; letter-spacing: 0.5px; }
+.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.feat-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px;
+}
+.feat-num { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+.feat-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+.feat-card p { font-size: 13.5px; color: var(--muted); }
+
+/* TRADES STRIP */
+.trades { display: flex; flex-wrap: wrap; gap: 8px; }
+.trade-pill {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
+  padding: 6px 11px; font-size: 13px; font-weight: 600;
+}
+
+/* TEAM SYNC WAITLIST */
+.sync-box {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center;
+}
+.sync-box h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.sync-box p { font-size: 14px; color: var(--muted); }
+.sync-form { display: flex; gap: 8px; }
+.sync-form input {
+  flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px;
+  font-size: 14px; background: var(--bg); color: var(--text);
+}
+.sync-form input:focus { outline: none; border-color: var(--accent); }
+.sync-msg { font-size: 12px; color: var(--ok); font-weight: 600; margin-top: 8px; display: none; }
+
+footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 760px) {
+  .hero-grid, .feat-grid, .sync-box { grid-template-columns: 1fr; }
+  h1 { font-size: 30px; }
+  .nav-links { display: none; }
+  .sync-form { flex-direction: column; }
+}
+</style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brand-wrap">
-    <div class="brand-mark">TL</div>
-    <span class="brand-title">ToolLog</span>
-    <span class="offline-tag">Offline</span>
-  </div>
-  <div class="topbar-actions">
-    <button class="icon-btn" onclick="toggleTheme()" title="Switch Light / Dark">
-      <svg class="ico ico-sm" id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <span id="themeLabel">Light</span>
-    </button>
+<header>
+  <div class="wrap nav">
+    <a href="./" class="brand">
+      <div class="brand-mark">TL</div>
+      <span>ToolLog</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#trades">Who it's for</a>
+      <a href="#team-sync">Team Sync</a>
+    </div>
+    <a href="./app/" class="btn btn-primary btn-sm">Open App</a>
   </div>
 </header>
 
-<main class="container">
-  <!-- TAB 1: INVENTORY -->
-  <section id="tab-stock">
-    <div class="summary-grid" id="summaryGrid"></div>
-    <div class="row-flex">
-      <input type="text" class="input" id="searchInput" placeholder="Search tool, S/N, crew member..." oninput="renderStock()">
-      <button class="btn btn-secondary btn-sq hidden" id="clearSearchBtn" onclick="clearSearch()" title="Clear">
-        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <button class="btn btn-secondary btn-sq" onclick="startAuditMode()" title="Inventory Audit">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      </button>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">100% Offline PWA &middot; Local Storage</span>
+        <h1>Know who has your tools. Works offline.</h1>
+        <p class="lead">Fast QR equipment checkout for contractors, electricians, HVAC, and field crews. Runs straight in your phone browser—no account, no cloud, no monthly fee for solo use.</p>
+        <div class="hero-cta">
+          <a href="./app/" class="btn btn-primary">Open App &mdash; No Signup</a>
+          <a href="#features" class="btn btn-secondary">How it works</a>
+        </div>
+        <div class="hero-note">Works on iPhone, Android, and desktop. Data stays on your device.</div>
+      </div>
+
+      <div class="phone-mock" aria-label="ToolLog interface preview">
+        <div class="mock-bar">
+          <span>ToolLog</span>
+          <span class="mono" style="color:var(--muted);font-size:10px;">OFFLINE</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-stats">
+            <div class="mock-stat"><b>4</b><span>Total</span></div>
+            <div class="mock-stat"><b style="color:var(--ok)">3</b><span>In Shop</span></div>
+            <div class="mock-stat"><b style="color:var(--warn)">1</b><span>Out</span></div>
+            <div class="mock-stat"><b>0</b><span>Service</span></div>
+          </div>
+          <div class="mock-card ok">
+            <div>
+              <div class="mock-title">Makita DHP486 Hammer Drill</div>
+              <div class="mock-sub">MK-486-019 &middot; 2x 5Ah batteries</div>
+            </div>
+            <span class="badge badge-ok">In Shop</span>
+          </div>
+          <div class="mock-card out">
+            <div>
+              <div class="mock-title">Fluke 117 Multimeter</div>
+              <div class="mock-sub">FLK-117-882 &middot; Oak St. jobsite</div>
+            </div>
+            <span class="badge badge-out">Mike R. &middot; 2d</span>
+          </div>
+          <div class="mock-card ok">
+            <div>
+              <div class="mock-title">Bosch GLL 3-80 Laser Level</div>
+              <div class="mock-sub">BSH-380-405 &middot; Calibrated</div>
+            </div>
+            <span class="badge badge-ok">In Shop</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="chip-bar" id="catChips"></div>
-    <div id="stockList"></div>
   </section>
 
-  <!-- TAB 2: CREW -->
-  <section id="tab-crew" class="hidden">
-    <div class="row-flex">
-      <input type="text" class="input" id="newCrewName" placeholder="Add crew member (e.g. Mike R.)...">
-      <button class="btn btn-primary" style="flex:0 0 96px" onclick="addCrewMember()">Add</button>
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head">Built for the jobsite</div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-num">01 / QR LABELS</div>
+          <h3>Print tags &amp; scan in seconds</h3>
+          <p>Generate and print A4/Letter QR labels right from the app. Scan any drill, meter, or case with your phone camera to check it out or run a quick shop audit.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-num">02 / OFFLINE-FIRST</div>
+          <h3>Works in basements &amp; vans</h3>
+          <p>Zero signal required. Your inventory, crew list, and checkout log live in your phone's local database. Export JSON backups or CSV spreadsheets anytime.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-num">03 / ACCOUNTABILITY</div>
+          <h3>Handover sheets &amp; kit checks</h3>
+          <p>Check off batteries and chargers on checkout, track overdue tools, flag upcoming calibration dates, and print a clean handover sheet for signatures.</p>
+        </div>
+      </div>
     </div>
-    <div id="crewList"></div>
   </section>
 
-  <!-- TAB 3: LOG -->
-  <section id="tab-logs" class="hidden">
-    <div class="row-flex">
-      <input type="text" class="input" id="logSearchInput" placeholder="Filter history by tool, crew, action..." oninput="renderLogs()">
+  <section class="section" id="trades">
+    <div class="wrap">
+      <div class="sec-head">Who uses ToolLog</div>
+      <div class="trades">
+        <span class="trade-pill">Electrical Contractors</span>
+        <span class="trade-pill">HVAC &amp; Plumbing Crews</span>
+        <span class="trade-pill">General Construction</span>
+        <span class="trade-pill">Auto Repair &amp; Mechanics</span>
+        <span class="trade-pill">AV, Sound &amp; Film Gear</span>
+        <span class="trade-pill">Small Equipment Rentals</span>
+      </div>
     </div>
-    <div class="chip-bar" id="logTypeChips"></div>
-    <div id="logsList"></div>
   </section>
 
-  <!-- TAB 4: DATA & SETTINGS -->
-  <section id="tab-settings" class="hidden">
-    <div class="sec-title">Shop & Rules</div>
-    <div class="card">
-      <div class="setting-row">
+  <section class="section" id="team-sync" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="sync-box">
         <div>
-          <div class="setting-label">Company / Shop Name</div>
-          <div class="setting-sub">Printed on Handover Sheets</div>
+          <h2>Need multi-phone Team Sync?</h2>
+          <p>The solo offline app is free to use right now. We're building optional cloud sync so your whole crew can scan tools on their own phones while you see live status from the office.</p>
         </div>
-        <input type="text" id="companyNameInput" class="input" style="width:160px;padding:7px 9px;font-size:13px;" placeholder="My Crew" onchange="updateSettings()">
-      </div>
-      <div class="setting-row">
         <div>
-          <div class="setting-label">Overdue Threshold (days)</div>
-          <div class="setting-sub">Flag tools checked out longer than</div>
+          <form class="sync-form" onsubmit="handleWaitlist(event)">
+            <input type="email" id="wlEmail" required placeholder="you@company.com">
+            <button type="submit" class="btn btn-primary">Notify me</button>
+          </form>
+          <div class="sync-msg" id="wlMsg">Saved locally. We'll reach out when Team Sync opens for testing.</div>
         </div>
-        <input type="number" id="overdueDaysInput" class="input mono" style="width:74px;padding:7px;text-align:center;" min="1" max="365" onchange="updateSettings()">
-      </div>
-    </div>
-
-    <div class="sec-title">Backup, Export & Labels</div>
-    <div class="card">
-      <div class="card-actions" style="margin-top:0;">
-        <button class="btn btn-primary" onclick="exportBackup()">Export Backup (.json)</button>
-        <button class="btn btn-secondary" onclick="triggerImportFile()">Import Backup</button>
-      </div>
-      <div class="card-actions">
-        <button class="btn btn-secondary" onclick="printAllStickers()">Print All QR Labels</button>
-        <button class="btn btn-secondary" onclick="exportCSV()">Export CSV (Excel)</button>
-      </div>
-      <div class="card-actions hidden" id="rollbackRow">
-        <button class="btn btn-warn" onclick="rollbackLastImport()">Undo Last Import</button>
-      </div>
-      <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="handleImportFile(event)">
-    </div>
-
-    <div class="sec-title">Tools & Storage</div>
-    <div class="card">
-      <div class="card-actions" style="margin-top:0;">
-        <button class="btn btn-secondary" onclick="openArchiveModal()">Archive (<span id="archiveCount" class="mono">0</span>)</button>
-        <button class="btn btn-secondary" onclick="startAuditMode()">Start Audit</button>
-      </div>
-      <div class="setting-row" style="margin-top:8px;">
-        <div>
-          <div class="setting-label">Local Storage</div>
-          <div class="setting-sub mono" id="storageInfoSub">IndexedDB (100% local)</div>
-        </div>
-        <span class="badge stock">NO CLOUD</span>
       </div>
     </div>
   </section>
 </main>
 
-<button class="fab-add" id="fabAdd" onclick="openItemModal()">
-  <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-  Add Tool
-</button>
-
-<div class="undo-toast hidden" id="undoToast">
-  <span id="undoText"></span>
-  <button onclick="executeUndo()">Undo</button>
-</div>
-
-<nav class="bottom-nav">
-  <button class="nav-item active" data-tab="stock" onclick="openTab('stock')">
-    <svg class="ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-    <span>Tools</span>
-  </button>
-  <button class="nav-item" data-tab="crew" onclick="openTab('crew')">
-    <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    <span>Crew</span>
-  </button>
-  <div class="nav-scan-wrap">
-    <button class="nav-scan-btn" onclick="startScanner('search')" title="Scan QR / Barcode">
-      <svg class="ico ico-lg" viewBox="0 0 24 24">
-        <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
-        <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
-        <line x1="7" y1="8" x2="7" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/>
-      </svg>
-    </button>
+<footer>
+  <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <span>ToolLog &mdash; Offline Equipment Tracker</span>
+    <span><a href="./app/" style="text-decoration:underline;">Launch App</a></span>
   </div>
-  <button class="nav-item" data-tab="logs" onclick="openTab('logs')">
-    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    <span>Log</span>
-  </button>
-  <button class="nav-item" data-tab="settings" onclick="openTab('settings')">
-    <span class="nav-dot hidden" id="navBackupDot"></span>
-    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    <span>Data</span>
-  </button>
-</nav>
+</footer>
 
-<!-- 1. ADD / EDIT TOOL -->
-<div class="modal" id="itemModal" data-guard="true">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="itemModalTitle">Add Tool</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div class="seg-ctrl">
-      <button class="seg-btn active" id="segSerial" onclick="setFormItemType('serial')">Serialized Tool</button>
-      <button class="seg-btn" id="segConsumable" onclick="setFormItemType('consumable')">Consumable (Qty)</button>
-    </div>
-    <div class="field">
-      <label>Tool / Equipment Name</label>
-      <input class="input" id="fItemName" placeholder="e.g. Makita DHP486 Hammer Drill">
-    </div>
-    <div class="field">
-      <label>Category</label>
-      <select id="fItemCat">
-        <option value="Power Tools">Power Tools</option>
-        <option value="Testing & Meters">Testing & Meters</option>
-        <option value="Ladders & Access">Ladders & Access</option>
-        <option value="Safety & PPE">Safety & PPE</option>
-        <option value="Consumables">Consumables</option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
-
-    <div id="serialFields">
-      <div class="field">
-        <label>Serial Number / Asset Tag</label>
-        <div class="row-flex" style="margin-bottom:0">
-          <input class="input mono" id="fItemSn" placeholder="Auto-generated TL-... if blank">
-          <button class="btn btn-secondary btn-sq" onclick="startScanner('sn')" title="Scan S/N">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="consumableFields" class="hidden">
-      <div class="row-flex">
-        <div class="field" style="flex:1;margin-bottom:0;">
-          <label>Quantity in Shop</label>
-          <input type="number" class="input mono" id="fItemQty" value="10" min="0">
-        </div>
-        <div class="field" style="flex:1;margin-bottom:0;">
-          <label>Low Stock Alert</label>
-          <input type="number" class="input mono" id="fItemMinQty" value="3" min="0">
-        </div>
-      </div>
-    </div>
-
-    <details class="more-box" id="itemMoreBox" style="margin-top:12px;">
-      <summary>More details (Kit, Service Due, Notes, Photo)</summary>
-      <div class="field" id="kitFieldWrap">
-        <label>Kit / Accessories (comma separated)</label>
-        <input class="input" id="fItemKit" placeholder="2x 5Ah Battery, Charger, Hard Case">
-      </div>
-      <div class="field" id="serviceDueWrap">
-        <label>Next Inspection / Calibration Due</label>
-        <input type="date" class="input mono" id="fItemServiceDue">
-      </div>
-      <div class="field">
-        <label>Notes</label>
-        <input class="input" id="fItemNote" placeholder="Condition, truck #, jobsite...">
-      </div>
-      <div class="field" style="margin-bottom:0;">
-        <label>Condition Photo</label>
-        <div class="row-flex" style="margin-bottom:0;align-items:center;">
-          <button class="btn btn-secondary" onclick="document.getElementById('fItemPhotoInput').click()">Add Photo</button>
-          <img id="fItemPhotoPrev" class="thumb-mini hidden" alt="Photo">
-          <button class="btn btn-danger btn-sq hidden" id="fItemPhotoClear" onclick="clearFormPhoto()">X</button>
-        </div>
-        <input type="file" id="fItemPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoUpload(event, 'item')">
-      </div>
-    </details>
-
-    <div class="card-actions">
-      <button class="btn btn-secondary" onclick="closeModals(true)">Cancel</button>
-      <button class="btn btn-primary" onclick="saveItemForm()">Save</button>
-    </div>
-
-    <div id="editDangerZone" class="hidden" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-      <div class="sec-title" style="margin-top:0;">Status & Archive</div>
-      <div class="card-actions" style="margin-top:0;">
-        <button class="btn btn-warn" id="btnToggleService" onclick="openServiceModalFromEdit()">Send to Service</button>
-        <button class="btn btn-secondary" onclick="archiveItemFromEdit()">Archive</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- 2. CHECK OUT MODAL -->
-<div class="modal" id="checkoutModal" data-guard="true">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="checkoutTitle">Check Out Tool</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div class="field">
-      <label>Assign to Crew Member</label>
-      <div class="crew-grid" id="crewPicker"></div>
-    </div>
-    <div id="checkoutQtyBox" class="field hidden">
-      <label>Quantity to Take</label>
-      <input type="number" class="input mono" id="checkoutQtyInput" value="1" min="1">
-    </div>
-    <div id="checkoutKitBox" class="field hidden">
-      <label>Kit Check (uncheck missing items)</label>
-      <div class="kit-list" id="checkoutKitList"></div>
-    </div>
-    <div class="field">
-      <label>Jobsite / Note</label>
-      <div class="quick-tags">
-        <button class="qtag" onclick="appendNote('checkoutNote','Complete kit')">Complete kit</button>
-        <button class="qtag" onclick="appendNote('checkoutNote','Battery full')">Battery full</button>
-        <button class="qtag" onclick="appendNote('checkoutNote','Van #1')">Van #1</button>
-      </div>
-      <input class="input" id="checkoutNote" placeholder="Jobsite name or note...">
-    </div>
-    <div class="card-actions">
-      <button class="btn btn-secondary" onclick="closeModals(true)">Cancel</button>
-      <button class="btn btn-primary" onclick="confirmCheckout()">Confirm Check Out</button>
-    </div>
-  </div>
-</div>
-
-<!-- 3. RETURN MODAL -->
-<div class="modal" id="returnModal" data-guard="true">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="returnTitle">Return to Shop</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div id="returnKitBox" class="field hidden">
-      <label>Verify Returned Kit</label>
-      <div class="kit-list" id="returnKitList"></div>
-    </div>
-    <div class="field">
-      <label>Condition Note</label>
-      <div class="quick-tags">
-        <button class="qtag" onclick="appendNote('returnNote','Good condition')">Good condition</button>
-        <button class="qtag" onclick="appendNote('returnNote','Needs charge')">Needs charge</button>
-        <button class="qtag" onclick="appendNote('returnNote','Needs repair')">Needs repair</button>
-      </div>
-      <input class="input" id="returnNote" placeholder="Note...">
-    </div>
-    <div class="card-actions">
-      <button class="btn btn-secondary" onclick="closeModals(true)">Cancel</button>
-      <button class="btn btn-primary" onclick="confirmReturn()">Return to Shop</button>
-    </div>
-  </div>
-</div>
-
-<!-- 4. SERVICE / REPAIR MODAL -->
-<div class="modal" id="serviceModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="serviceTitle">Send to Service</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div class="field">
-      <label>Issue / Repair Shop</label>
-      <input class="input" id="serviceInfoInput" placeholder="e.g. Chuck slipping, sent to Makita service">
-    </div>
-    <div class="card-actions">
-      <button class="btn btn-secondary" onclick="closeModals(true)">Cancel</button>
-      <button class="btn btn-warn" onclick="confirmService()">Mark In Service</button>
-    </div>
-  </div>
-</div>
-
-<!-- 5. CREW MEMBER MODAL -->
-<div class="modal" id="crewModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="crewModalTitle">Crew Member</h2>
-      <span class="badge stock" id="crewModalCount">0</span>
-    </div>
-    <div class="card-actions" style="margin-top:0;margin-bottom:12px;">
-      <button class="btn btn-primary" onclick="openBulkCheckout()">+ Check Out More</button>
-      <button class="btn btn-secondary" onclick="printHandoverSheet()">Print Handover</button>
-    </div>
-    <div id="crewModalItems"></div>
-    <div id="crewModalFooter" style="margin-top:10px;"></div>
-  </div>
-</div>
-
-<!-- 6. BULK CHECKOUT -->
-<div class="modal" id="bulkModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="bulkTitle">Check Out Tools</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Done</button>
-    </div>
-    <div id="bulkList"></div>
-  </div>
-</div>
-
-<!-- 7. SCANNER -->
-<div class="modal" id="scanModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="scanModalTitle">Scan QR / Barcode</h2>
-      <button class="icon-btn" id="torchBtn" onclick="toggleTorch()">Light</button>
-    </div>
-    <div id="auditLiveBox" class="audit-box hidden"></div>
-    <div id="reader" style="width:100%;border-radius:6px;overflow:hidden;margin-bottom:12px;"></div>
-    <div class="card-actions">
-      <button class="btn btn-primary hidden" id="finishAuditBtn" onclick="finishAuditMode()">Finish Audit</button>
-      <button class="btn btn-secondary" onclick="stopScanner()">Close Camera</button>
-    </div>
-  </div>
-</div>
-
-<!-- 8. AUDIT REPORT -->
-<div class="modal" id="auditReportModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2>Audit Report</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div id="auditReportBody"></div>
-  </div>
-</div>
-
-<!-- 9. QR LABEL -->
-<div class="modal" id="stickerModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2>QR Tool Label</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div class="sticker-preview">
-      <div class="sticker-qr" id="stickerQrBox"></div>
-      <div>
-        <div class="sticker-title" id="stickerName"></div>
-        <div class="sticker-sn" id="stickerSn"></div>
-        <div class="sticker-cat" id="stickerCat"></div>
-      </div>
-    </div>
-    <div class="card-actions">
-      <button class="btn btn-primary" onclick="printSingleSticker()">Print Label</button>
-      <button class="btn btn-secondary" onclick="downloadStickerPng()">Save PNG</button>
-    </div>
-  </div>
-</div>
-
-<!-- 10. IMPORT COMPARE -->
-<div class="modal" id="importPreviewModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2>Import Backup</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div class="card" style="background:var(--bg);margin-bottom:12px;" id="importCompareStats"></div>
-    <div class="card-actions">
-      <button class="btn btn-primary" onclick="applyPendingImport('merge')">Merge</button>
-      <button class="btn btn-warn" onclick="applyPendingImport('replace')">Replace All</button>
-    </div>
-  </div>
-</div>
-
-<!-- 11. ARCHIVE -->
-<div class="modal" id="archiveModal">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2>Archive</h2>
-      <button class="icon-btn" onclick="closeModals(true)">Close</button>
-    </div>
-    <div id="archiveList"></div>
-  </div>
-</div>
-
-<!-- 12. PHOTO VIEW -->
-<div class="modal" id="photoViewModal" onclick="closeModals(true)">
-  <div class="modal-content" style="text-align:center;" onclick="event.stopPropagation()">
-    <img id="photoViewImg" style="max-width:100%;max-height:70vh;border-radius:6px;margin-bottom:12px;" alt="Tool photo">
-    <button class="btn btn-secondary" style="width:100%" onclick="closeModals(true)">Close</button>
-  </div>
-</div>
-
-<div id="printArea"></div>
-<script src="./app.js"></script>
+<script>
+function handleWaitlist(e) {
+  e.preventDefault();
+  const email = document.getElementById('wlEmail').value.trim();
+  if (!email) return;
+  try {
+    const list = JSON.parse(localStorage.getItem('toollog_waitlist') || '[]');
+    if (!list.includes(email)) list.push(email);
+    localStorage.setItem('toollog_waitlist', JSON.stringify(list));
+  } catch (_) {}
+  document.getElementById('wlEmail').value = '';
+  document.getElementById('wlMsg').style.display = 'block';
+}
+</script>
 </body>
 </html>
