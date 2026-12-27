@@ -17,9 +17,6 @@
   --accent: #ea580c;
   --accent-hover: #c2410c;
   --ok: #15803d;
-  --ok-soft: #dcfce7;
-  --warn: #b45309;
-  --warn-soft: #fef3c7;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -27,9 +24,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.5; }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-
 a { color: inherit; text-decoration: none; }
-
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
 
 /* HEADER */
@@ -64,8 +59,8 @@ header {
 .btn-secondary:hover { background: var(--surface-2); }
 
 /* HERO */
-.hero { padding: 48px 0 40px; border-bottom: 1px solid var(--border); }
-.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; }
+.hero { padding: 44px 0 40px; border-bottom: 1px solid var(--border); }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center; }
 .kicker {
   display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 700;
   text-transform: uppercase; letter-spacing: 0.6px;
@@ -77,39 +72,34 @@ h1 { font-size: 38px; line-height: 1.1; font-weight: 800; letter-spacing: -0.6px
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .hero-note { font-size: 12px; color: var(--muted); margin-top: 12px; }
 
-/* STATIC UI PREVIEW */
-.phone-mock {
-  background: var(--bg);
-  border: 2px solid #18181b;
-  border-radius: 12px;
+/* REAL SCREENSHOT SHOWCASE */
+.shot-col { display: flex; flex-direction: column; align-items: center; }
+.shot-tabs {
+  display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; justify-content: center;
+}
+.shot-tab {
+  padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  cursor: pointer;
+}
+.shot-tab.active {
+  background: #18181b; border-color: #18181b; color: #ffffff;
+}
+.phone-frame {
+  width: 100%; max-width: 280px;
+  background: #18181b;
+  border: 6px solid #18181b;
+  border-radius: 18px;
   overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
-.mock-bar {
-  background: var(--surface); border-bottom: 1px solid var(--border);
-  padding: 9px 12px; display: flex; justify-content: space-between; align-items: center;
-  font-size: 12px; font-weight: 800;
+.phone-frame img {
+  display: block; width: 100%; height: auto;
 }
-.mock-body { padding: 10px; }
-.mock-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
-.mock-stat {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 5px;
-  padding: 6px 4px; text-align: center;
+.shot-caption {
+  font-size: 12px; color: var(--muted); margin-top: 10px; text-align: center;
+  max-width: 280px;
 }
-.mock-stat b { display: block; font-family: var(--mono); font-size: 14px; }
-.mock-stat span { font-size: 9px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-.mock-card {
-  position: relative; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 6px; padding: 9px 10px 9px 13px; margin-bottom: 7px;
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-}
-.mock-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
-.mock-card.ok::before { background: var(--ok); }
-.mock-card.out::before { background: var(--warn); }
-.mock-title { font-size: 13px; font-weight: 700; }
-.mock-sub { font-size: 11px; color: var(--muted); font-family: var(--mono); }
-.badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
-.badge-ok { background: var(--ok-soft); color: var(--ok); }
-.badge-out { background: var(--warn-soft); color: var(--warn); }
 
 /* FEATURES */
 .section { padding: 40px 0; border-bottom: 1px solid var(--border); }
@@ -185,40 +175,17 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
         <div class="hero-note">Works on iPhone, Android, and desktop. Data stays on your device.</div>
       </div>
 
-      <div class="phone-mock" aria-label="ToolLog interface preview">
-        <div class="mock-bar">
-          <span>ToolLog</span>
-          <span class="mono" style="color:var(--muted);font-size:10px;">OFFLINE</span>
+      <div class="shot-col">
+        <div class="shot-tabs" role="tablist">
+          <button class="shot-tab active" onclick="showShot('tools', this)">Tools</button>
+          <button class="shot-tab" onclick="showShot('crew', this)">Crew</button>
+          <button class="shot-tab" onclick="showShot('log', this)">Log</button>
+          <button class="shot-tab" onclick="showShot('data', this)">Data</button>
         </div>
-        <div class="mock-body">
-          <div class="mock-stats">
-            <div class="mock-stat"><b>4</b><span>Total</span></div>
-            <div class="mock-stat"><b style="color:var(--ok)">3</b><span>In Shop</span></div>
-            <div class="mock-stat"><b style="color:var(--warn)">1</b><span>Out</span></div>
-            <div class="mock-stat"><b>0</b><span>Service</span></div>
-          </div>
-          <div class="mock-card ok">
-            <div>
-              <div class="mock-title">Makita DHP486 Hammer Drill</div>
-              <div class="mock-sub">MK-486-019 &middot; 2x 5Ah batteries</div>
-            </div>
-            <span class="badge badge-ok">In Shop</span>
-          </div>
-          <div class="mock-card out">
-            <div>
-              <div class="mock-title">Fluke 117 Multimeter</div>
-              <div class="mock-sub">FLK-117-882 &middot; Oak St. jobsite</div>
-            </div>
-            <span class="badge badge-out">Mike R. &middot; 2d</span>
-          </div>
-          <div class="mock-card ok">
-            <div>
-              <div class="mock-title">Bosch GLL 3-80 Laser Level</div>
-              <div class="mock-sub">BSH-380-405 &middot; Calibrated</div>
-            </div>
-            <span class="badge badge-ok">In Shop</span>
-          </div>
+        <div class="phone-frame">
+          <img id="shotImg" src="./shots/tools.jpg" alt="ToolLog mobile interface">
         </div>
+        <div class="shot-caption" id="shotCaption">Inventory list with instant Check Out, Return, and QR labels.</div>
       </div>
     </div>
   </section>
@@ -287,6 +254,22 @@ footer { padding: 24px 0; font-size: 12px; color: var(--muted); display: flex; j
 </footer>
 
 <script>
+const SHOTS = {
+  tools: { src: './shots/tools.jpg', cap: 'Inventory list with instant Check Out, Return, and QR labels.' },
+  crew:  { src: './shots/crew.jpg',  cap: 'See exactly what each crew member has assigned right now.' },
+  log:   { src: './shots/log.jpg',   cap: 'Timestamped history of every checkout, return, and jobsite.' },
+  data:  { src: './shots/data.jpg',  cap: 'Local JSON backup, CSV export for Excel, and batch QR printing.' }
+};
+
+function showShot(key, btn) {
+  const s = SHOTS[key];
+  if (!s) return;
+  document.getElementById('shotImg').src = s.src;
+  document.getElementById('shotCaption').textContent = s.cap;
+  document.querySelectorAll('.shot-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
 function handleWaitlist(e) {
   e.preventDefault();
   const email = document.getElementById('wlEmail').value.trim();
